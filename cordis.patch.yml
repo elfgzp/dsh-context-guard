@@ -1,0 +1,9 @@
+# dsh-context-guard: proactive compaction guard.
+# Config lives here so it can be tuned per-profile without touching code.
+- id: context-guard
+  name: dsh-context-guard
+  config:
+    enabled: true
+    ratio: 0.7
+    minTokens: 20000
+    cooldownMs: 60000

@@ -1,0 +1,16 @@
+{
+  "name": "dsh-context-guard",
+  "version": "1.0.0",
+  "description": "Proactive context compaction guard for DeepSeek Harness — prevents V8 host OOM by forcing early compaction before the context window fills.",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
