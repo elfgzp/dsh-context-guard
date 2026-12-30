@@ -7,7 +7,7 @@ const { apply, name, inject } = await import('../lib/index.js')
 
 test('exports name and declares service injections', () => {
   assert.equal(name, 'context-guard')
-  assert.deepEqual(inject, ['compaction', 'tokenMeter'])
+  assert.deepEqual(inject, ['tokenMeter'])
 })
 
 test('apply accepts a valid config', () => {

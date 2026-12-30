@@ -8,17 +8,19 @@ dsh's built-in `dsh-compaction-basic` measures pressure at `agent/pre-step`, but
 
 ## How
 
-Prepends a listener on the `agent/pre-step` waterfall. When `ctx.tokenMeter` reports pressure above `ratio`, it calls `ctx.compaction.compactIfNeeded(agent, 'context-overflow', signal)` to force a maximum balanced reduction while the assistant is still healthy. All failures are logged and delegated via `next()` — the plugin never throws into the loop.
+At each `agent/pre-step`, the guard reads pressure from the host token meter. It looks up the current agent’s compaction engine using `agentPresets.serviceFor(agent, 'compaction')`. Profiles without a preset can supply a host engine. If neither is available, the guard continues the turn. When pressure crosses the configured threshold the guard requests compaction using the `context-overflow` trigger.
 
 ## Install
 
+Use this source in the Desktop plugin manager for the DSH 0.4 release candidates.
+
 ```
-dsh plugin --profile desktop add github:elfgzp/dsh-context-guard
+github:elfgzp/dsh-context-guard#dsh-fix/0.4.0-rc.2-86445abe219106b7
 ```
 
 ## Config
 
-Edit `cordis.patch.yml` (or your profile patch):
+The bundle inserts the guard. Override its settings in the profile patch with the following entry.
 
 ```yaml
 - id: context-guard
